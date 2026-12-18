@@ -41,13 +41,37 @@ On the first training subset of each budget, a paired bootstrap over the test pa
 
 ![Per-class recall](results/per_class_recall_300.png)
 
+## A second foundation model: H-optimus-0 (Bioptimus)
+
+Same tiles, same subsets, same probe, run with `notebooks/foundation_models_colab.ipynb` on a T4 GPU: **H-optimus-0** (Bioptimus, ViT-g/14, 1.1 billion parameters, 1,536-dimensional class token, Apache-2.0), with the normalisation from its model card. In that run, Phikon reproduced `results/probe_summary.csv` to the last digit; the ImageNet probe moved by at most 0.12 points (scikit-learn version), so the table below uses the Colab run for all three.
+
+| Labelled patches per class | Phikon | H-optimus-0 | H-optimus-0 minus Phikon: mean (min to max over subsets) | Subsets won by H-optimus-0 |
+|---|---|---|---|---|
+| 5 | 90.1% ± 1.9 | 88.7% ± 2.5 | −1.4 (−7.4 to +4.5) | 3 of 10 |
+| 10 | 91.8% ± 1.3 | 91.6% ± 2.2 | −0.3 (−3.1 to +2.2) | 5 of 10 |
+| 25 | 92.4% ± 1.2 | 93.2% ± 2.0 | +0.8 (−3.3 to +2.6) | 8 of 10 |
+| 50 | 93.1% ± 0.8 | 93.4% ± 1.9 | +0.3 (−2.5 to +2.3) | 8 of 10 |
+| 100 | 93.2% ± 0.6 | 94.4% ± 1.1 | +1.1 (−0.9 to +2.7) | 8 of 10 |
+| 300 | 93.5% | 94.8% | +1.3 (one subset) | 1 of 1 |
+
+![Label efficiency, three encoders](results/label_efficiency_foundation_models.png)
+
+What this adds (`results/probe_summary_foundation_models.csv`, `results/hoptimus0_results.json`):
+
+1. **More parameters do not help with very few labels.** With 45 labelled patches, H-optimus-0 is 1.4 points below Phikon on average and less stable (sd 2.5 vs 1.9). A 1,536-dimensional representation probed with 5 examples per class overfits more easily; C landed on the edge of the grid (100) in 6 of its 51 fits.
+2. **From about 25 patches per class, H-optimus-0 is ahead**, by 0.3 to 1.3 points, winning 8 of 10 subsets at each budget, but the spread over subsets still crosses zero below 300 per class. With these 10 subsets the gap is small and not established.
+3. **Its gain is concentrated on the hardest class.** At 300 per class, cancer-associated stroma is recognised 83.8% of the time (Phikon 71.8%, ImageNet 56.4%); 12 stroma patches still go to smooth muscle. Smooth muscle stays the weak point (74.1%, 42 of 162 called stroma) and adipose drops slightly (96.5% vs 98.7%).
+4. Both pathology encoders stay far above ImageNet features at every budget (+8.5 points for H-optimus-0 and +9.9 for Phikon at 45 labels).
+
+Same limits as above, and one more: the tiles are 64 px upsampled to 224 px, so neither model sees the 0.5 µm per pixel it was trained at; a larger model may lose more from that blur. The H-optimus-0 embeddings are not committed (the notebook recreates them in about 5 minutes).
+
 ## Limitations
 
 - **Phikon has already seen colorectal tissue.** Its TCGA pre-training data includes colorectal cancer slides, while the ImageNet model has seen no histology. Part of the gain is in-domain pre-training, which is the point of a foundation model, but this test says nothing about organs or stains Phikon was not trained on.
 - **Wrong magnification for Phikon.** The original patches are 224 x 224 at 0.5 µm per pixel (about 20x), the scale Phikon was trained at. PathMNIST shrinks them to 64 x 64 and this project resizes them back to 224, so each pixel covers about 1.75 µm: both encoders see blurred tissue at an unusual scale. How the gap would change at full resolution is not tested here.
 - **Patch-level task, one dataset.** The test slides are separate from the training slides, which is good, but the validation patches used to choose `C` come from the same slides as the training patches. A slide-level task (multiple-instance learning) or another hospital's data would be the next step.
 - **The probe uses 500 labelled validation patches to choose `C`**, more than the smallest training budgets. Both encoders get the same advantage, but a real 45-label project would not have them. `C` sometimes lands on the edge of the grid (100 in 15 of 102 fits), so a wider search might move a few numbers slightly.
-- Only linear probes and frozen features: no fine-tuning, no kNN probe, no other foundation models (UNI, Virchow, H-optimus) in this comparison.
+- Only linear probes and frozen features: no fine-tuning, no kNN probe. H-optimus-0 is the only other foundation model compared; UNI was left out because its licence forbids commercial use of its outputs, and Virchow was not tested.
 - One random draw of the 2,000 test patches.
 
 ## Demo
@@ -68,6 +92,7 @@ python demo/app.py      # http://localhost:7865
 ```
 
 Colab: `notebooks/pathology_probe_colab.ipynb` (uses the included embeddings, so it runs in minutes).
+H-optimus-0: `notebooks/foundation_models_colab.ipynb` (GPU; accept the model's terms on Hugging Face and add a read token as the Colab secret `HF_TOKEN`).
 
 ## Licences
 
@@ -78,6 +103,7 @@ Code: MIT (`LICENSE`). PathMNIST and the example patches in `demo/examples/`: CC
 - Filiot A. et al., 2023. Scaling self-supervised learning for histopathology with masked image modeling (Phikon). medRxiv. Model: https://huggingface.co/owkin/phikon
 - Kather J. N. et al., 2019. Predicting survival from colorectal cancer histology slides using deep learning: a retrospective multicenter study. PLOS Medicine (NCT-CRC-HE-100K).
 - Yang J. et al., 2023. MedMNIST v2. Scientific Data.
+- Bioptimus, 2024. H-optimus-0. https://huggingface.co/bioptimus/H-optimus-0 (Apache-2.0).
 - Steiner A. et al., 2022. How to train your ViT? Data, augmentation, and regularization in vision transformers (AugReg). TMLR.
 
 ## Author
