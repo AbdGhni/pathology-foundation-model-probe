@@ -1,0 +1,254 @@
+{
+  "labels": [
+    "adipose",
+    "background",
+    "debris",
+    "lymphocytes",
+    "mucus",
+    "smooth muscle",
+    "normal colon mucosa",
+    "cancer-associated stroma",
+    "colorectal adenocarcinoma epithelium"
+  ],
+  "test_class_counts": [
+    373,
+    240,
+    95,
+    166,
+    307,
+    162,
+    200,
+    117,
+    340
+  ],
+  "at_300_per_class": {
+    "phikon": {
+      "confusion_matrix": [
+        [
+          368,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          95,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          166,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          307,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          1,
+          117,
+          0,
+          39,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          200,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          1,
+          1,
+          26,
+          0,
+          84,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1,
+          0,
+          336
+        ]
+      ],
+      "recall_per_class": {
+        "adipose": 0.9865951742627346,
+        "background": 1.0,
+        "debris": 1.0,
+        "lymphocytes": 1.0,
+        "mucus": 1.0,
+        "smooth muscle": 0.7222222222222222,
+        "normal colon mucosa": 1.0,
+        "cancer-associated stroma": 0.717948717948718,
+        "colorectal adenocarcinoma epithelium": 0.9882352941176471
+      }
+    },
+    "imagenet_vit_b16": {
+      "confusion_matrix": [
+        [
+          372,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          71,
+          0,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          162,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          301,
+          2,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          1,
+          135,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          190,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          10,
+          29,
+          1,
+          66,
+          10
+        ],
+        [
+          0,
+          1,
+          4,
+          0,
+          3,
+          2,
+          5,
+          2,
+          323
+        ]
+      ],
+      "recall_per_class": {
+        "adipose": 0.9973190348525469,
+        "background": 1.0,
+        "debris": 0.7473684210526316,
+        "lymphocytes": 0.9759036144578314,
+        "mucus": 0.9804560260586319,
+        "smooth muscle": 0.8333333333333334,
+        "normal colon mucosa": 0.95,
+        "cancer-associated stroma": 0.5641025641025641,
+        "colorectal adenocarcinoma epithelium": 0.95
+      }
+    }
+  }
+}
