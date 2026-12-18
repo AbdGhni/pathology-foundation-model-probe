@@ -24,7 +24,7 @@ Balanced accuracy on the test patches (mean ± sd over 10 training subsets; `res
 | Labelled patches per class | Total labels | Phikon | ImageNet ViT | Difference: mean (min to max over subsets) |
 |---|---|---|---|---|
 | 5 | 45 | 90.1% ± 1.9 | 80.2% ± 2.7 | +9.9 points (+4.7 to +15.9) |
-| 10 | 90 | 91.9% ± 1.3 | 82.4% ± 2.7 | +9.4 (+4.7 to +13.5) |
+| 10 | 90 | 91.8% ± 1.3 | 82.4% ± 2.7 | +9.4 (+4.7 to +13.5) |
 | 25 | 225 | 92.4% ± 1.2 | 86.9% ± 1.9 | +5.5 (+3.4 to +8.1) |
 | 50 | 450 | 93.1% ± 0.8 | 87.2% ± 2.6 | +5.9 (+2.6 to +10.9) |
 | 100 | 900 | 93.2% ± 0.6 | 87.8% ± 1.0 | +5.5 (+3.6 to +7.0) |
